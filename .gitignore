@@ -1,0 +1,9 @@
+# Claves y datos: nunca al repositorio
+.env
+*.env
+!server/.env.example
+server/datos/
+*.sqlite
+*.sqlite-*
+*.jsonl
+node_modules/

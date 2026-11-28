@@ -1,0 +1,30 @@
+# Servicio de systemd para la API del formulario.
+# Copiar a /etc/systemd/system/halcyon-api.service y activar con:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now halcyon-api
+[Unit]
+Description=API de la web de Halcyon Systems (formulario de presupuesto)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=halcyon
+Group=halcyon
+WorkingDirectory=/opt/halcyon-web/server
+EnvironmentFile=/etc/halcyon-web.env
+ExecStart=/usr/bin/node /opt/halcyon-web/server/index.mjs
+Restart=always
+RestartSec=3
+
+# La base de datos vive en /var/lib/halcyon-web (systemd la crea con el dueño correcto)
+StateDirectory=halcyon-web
+StateDirectoryMode=0750
+
+# Endurecimiento
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
