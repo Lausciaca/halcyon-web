@@ -31,6 +31,7 @@ const cfg = {
   allowedHosts: (process.env.ALLOWED_HOSTS || "halcyon.com.ar,www.halcyon.com.ar")
     .split(",").map((s) => s.trim()).filter(Boolean),
   serveStatic: process.env.SERVE_STATIC === "1", // solo para probar en tu compu
+  trustProxy: process.env.TRUST_PROXY === "1", // detrás de Traefik (Docker): la IP real viene en X-Forwarded-For
 };
 
 const NECESIDADES = ["Socios y cuotas", "Gestión comercial", "Automatizaciones", "Tableros y reportes", "Chatbot", "Todavía no sé"];
@@ -184,6 +185,8 @@ async function enviarMail(d, pedidoId) {
     signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const { id } = await res.json().catch(() => ({}));
+  return id || "";
 }
 
 /* ---------- Límite de envíos por IP (contra abusos) ---------- */
@@ -206,7 +209,7 @@ setInterval(() => {
 
 function ipDe(req) {
   const directa = req.socket.remoteAddress || "";
-  const local = directa === "127.0.0.1" || directa === "::1" || directa === "::ffff:127.0.0.1";
+  const local = cfg.trustProxy || directa === "127.0.0.1" || directa === "::1" || directa === "::ffff:127.0.0.1";
   const fwd = req.headers["x-forwarded-for"];
   return local && fwd ? String(fwd).split(",")[0].trim() : directa;
 }
@@ -283,7 +286,8 @@ async function manejarPresupuesto(req, res, base) {
     console.error("No se pudo guardar el pedido", err);
   }
   try {
-    await enviarMail(d, id ?? "sin guardar");
+    const resendId = await enviarMail(d, id ?? "sin guardar");
+    console.log(`Pedido ${id ?? "sin guardar"}: mail enviado (Resend ${resendId})`);
     if (id !== null) await base.marcarMail(id, true);
   } catch (err) {
     console.error("No se pudo mandar el mail del pedido", id, err.message);
@@ -331,9 +335,9 @@ async function servirEstatico(req, res) {
 async function reintentarMails(base) {
   for (const p of base.pendientes()) {
     try {
-      await enviarMail(p, p.id);
+      const resendId = await enviarMail(p, p.id);
       base.marcarMail(p.id, true);
-      console.log("Mail reenviado del pedido", p.id);
+      console.log(`Pedido ${p.id}: mail reenviado (Resend ${resendId})`);
     } catch (err) {
       base.marcarMail(p.id, false, err.message);
     }
