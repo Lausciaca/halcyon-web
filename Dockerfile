@@ -6,7 +6,7 @@
 # ---------- Web estática ----------
 FROM nginx:stable-alpine AS web
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html main.js styles.css robots.txt sitemap.xml favicon.ico favicon.svg apple-touch-icon.png /usr/share/nginx/html/
+COPY index.html clientes.html main.js styles.css robots.txt sitemap.xml favicon.ico favicon.svg apple-touch-icon.png /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY fonts  /usr/share/nginx/html/fonts
 COPY img    /usr/share/nginx/html/img

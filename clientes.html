@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soy cliente | Halcyon Systems</title>
+  <meta name="description" content="Soporte para clientes de Halcyon Systems: reportá un problema, hacé una consulta o pedí una mejora. Te responde el mismo equipo que hizo tu sistema.">
+  <link rel="canonical" href="https://halcyon.com.ar/clientes.html">
+  <meta name="theme-color" content="#F4EFE4">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Halcyon Systems">
+  <meta property="og:url" content="https://halcyon.com.ar/clientes.html">
+  <meta property="og:title" content="Soy cliente | Halcyon Systems">
+  <meta property="og:description" content="Tu sistema, con soporte directo. Te responde el mismo equipo que hizo tu sistema.">
+  <meta property="og:image" content="https://halcyon.com.ar/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h11"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="header">
+    <div class="header__strip">
+      <div class="wrap k">
+        <span>Software de gestión a medida · Todo el país</span>
+        <span>Respuesta en 1 día hábil</span>
+        <span>Sección clientes</span>
+      </div>
+    </div>
+    <div class="wrap header__bar">
+      <a class="logo" href="/" aria-label="Halcyon Systems, ir al inicio"><b>halcyon</b><span> systems</span><b class="dot">.</b></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="/#servicios">Servicios</a>
+        <a href="/#preguntas">Preguntas</a>
+        <a href="/clientes.html" aria-current="page">Soy cliente</a>
+        <a class="btn btn--sm" href="/#presupuesto">Pedí tu presupuesto</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="menu__head">
+      <a class="logo" href="/" aria-label="Halcyon Systems, ir al inicio"><b>halcyon</b><span> systems</span><b class="dot">.</b></a>
+      <button class="menu__close" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-cerrar"/></svg>
+        <span class="visually-hidden">Cerrar menú</span>
+      </button>
+    </div>
+    <p class="k menu__label">Índice</p>
+    <nav class="menu__nav" aria-label="Índice">
+      <a href="/#servicios"><span class="k">01</span><span class="f">Servicios</span></a>
+      <a href="/#chatbot"><span class="k">02</span><span class="f">Chatbot</span></a>
+      <a href="/#proceso"><span class="k">03</span><span class="f">Cómo trabajamos</span></a>
+      <a href="/#preguntas"><span class="k">04</span><span class="f">Preguntas</span></a>
+      <a href="/clientes.html" aria-current="page"><span class="k">05</span><span class="f is-italic">Soy cliente</span></a>
+    </nav>
+    <div class="menu__foot">
+      <p class="menu__note">Respuesta en 1 día hábil · Te responde el equipo que hizo tu sistema.</p>
+      <a class="btn" href="/#presupuesto">Pedí tu presupuesto →</a>
+      <p class="menu__mail"><a href="mailto:hola@halcyon.com.ar" data-email>hola@halcyon.com.ar</a></p>
+    </div>
+  </div>
+
+  <main id="contenido">
+
+    <section class="wrap c-hero" aria-labelledby="hero-titulo">
+      <div>
+        <p class="k k--brick">Solo para clientes de Halcyon</p>
+        <h1 class="h1" id="hero-titulo">Tu sistema, con <em>soporte directo</em>.</h1>
+        <p class="hero__lead">Pedí ayuda, reportá un problema o sumá algo nuevo. Te responde el mismo equipo que hizo tu sistema.</p>
+      </div>
+      <aside class="notice" aria-label="Portal de clientes">
+        <!-- Versión actual: se muestra mientras PORTAL_URL (main.js) esté vacía -->
+        <div data-portal="off">
+          <p class="k k--brick">Aviso</p>
+          <p class="notice__title">El portal de clientes está <em>en preparación</em>.</p>
+          <p>Mientras tanto, escribinos a <a class="link" href="mailto:hola@halcyon.com.ar" data-email>hola@halcyon.com.ar</a> o por el <a class="link" href="https://wa.me/5493364006452" target="_blank" rel="noopener">WhatsApp de siempre</a>.</p>
+        </div>
+        <!-- Versión futura: se muestra cuando PORTAL_URL tiene valor -->
+        <div data-portal="on" hidden>
+          <p class="k k--brick">Portal</p>
+          <p class="notice__title">Entrá a <em>tu portal</em>.</p>
+          <p>Mirá tus facturas, pagá y pedí soporte desde un solo lugar.</p>
+          <a class="btn" id="portal-link" href="#contenido">Entrar al portal →</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="wrap" aria-labelledby="contacto-titulo">
+      <div class="sec"><p class="k k--brick">01 · Contacto</p><h2 class="h2" id="contacto-titulo">¿Qué necesitás <em>hoy</em>?</h2></div>
+      <div class="channels">
+        <a class="channel" href="mailto:hola@halcyon.com.ar?subject=Problema%20en%20el%20sistema">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ic"><path d="M32 8l26 46H6z"/><path d="M32 26v12M32 46v1"/></g></svg>
+          <p class="k k--brick">Urgente</p>
+          <h3>Algo no funciona</h3>
+          <p>Contanos qué pasó y en qué pantalla. Si podés, sumá una captura.</p>
+          <span class="channel__go">Reportar un problema →</span>
+        </a>
+        <a class="channel" href="mailto:hola@halcyon.com.ar?subject=Consulta">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ic"><path d="M8 12h48v32H28L16 54V44H8z"/><path d="M20 24h24M20 32h16"/></g></svg>
+          <p class="k k--brick">Consulta</p>
+          <h3>¿Cómo se hace…?</h3>
+          <p>Dudas de uso o capacitación para alguien nuevo de tu equipo.</p>
+          <span class="channel__go">Hacer una consulta →</span>
+        </a>
+        <a class="channel" href="mailto:hola@halcyon.com.ar?subject=Quiero%20sumar%20algo">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ic"><rect x="8" y="8" width="48" height="48"/><path d="M32 20v24M20 32h24"/></g></svg>
+          <p class="k k--brick">Mejora</p>
+          <h3>Quiero sumar algo</h3>
+          <p>Un reporte, una pantalla nueva, un aviso automático o el chatbot.</p>
+          <span class="channel__go">Pedir una mejora →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="covered" aria-labelledby="cubierto-titulo">
+      <div class="wrap">
+        <div class="sec"><p class="k k--brick">02 · Mantenimiento</p><h2 class="h2" id="cubierto-titulo">Lo que <em>ya está cubierto</em>.</h2></div>
+        <div class="covered__grid">
+          <ul class="check-list">
+            <li><b aria-hidden="true">✓</b>Copias de seguridad diarias</li>
+            <li><b aria-hidden="true">✓</b>Actualizaciones de seguridad</li>
+            <li><b aria-hidden="true">✓</b>Corrección de errores</li>
+            <li><b aria-hidden="true">✓</b>Soporte con respuesta en 1 día hábil</li>
+          </ul>
+          <div class="tips">
+            <p class="k k--mute">Para ayudarte más rápido, contanos</p>
+            <ol>
+              <li>Qué intentabas hacer</li>
+              <li>Qué pasó en cambio</li>
+              <li>Una captura de pantalla</li>
+              <li>Desde qué equipo o celular</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="on-ink c-cta" aria-labelledby="cta-titulo">
+      <div class="wrap">
+        <div>
+          <p class="k k--rose">¿Todavía no sos cliente?</p>
+          <h2 class="h2" id="cta-titulo">Contanos qué querés <i>resolver</i>.</h2>
+        </div>
+        <a class="btn" href="/#presupuesto">Pedí tu presupuesto →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer">
+    <p class="footer__brand"><b>halcyon</b> systems<b class="dot">.</b> · Software de gestión a medida · Todo el país</p>
+    <p class="footer__links">
+      <a href="mailto:hola@halcyon.com.ar" data-email>hola@halcyon.com.ar</a>
+      <a href="/">Inicio</a>
+      <span class="footer__copy">© 2026 Halcyon Systems</span>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,19 +1,5 @@
 /* Halcyon Systems — JavaScript mínimo de la web */
 
-/* Clientes que aparecen en la grilla de logos (sección "Clientes").
-   Cada logo va en assets/clientes/ con el nombre de "archivo" (.svg o .png).
-   Si el archivo no está, se muestra el nombre en texto.
-   Sumá un cliente solo si dio permiso para usar su nombre y logo. */
-const CLIENTES = [
-  { nombre: "Club de Pescadores de Villa Constitución", archivo: "club-de-pescadores-villa-constitucion.png" },
-  { nombre: "Sinelin S.R.L.", archivo: "sinelin-srl.png" },
-  { nombre: "Instituto de Formación Villa Constitución", archivo: "instituto-de-formacion-villa-constitucion.png" },
-  { nombre: "Municipio de Villa Constitución", archivo: "municipio-villa-constitucion.png" },
-  { nombre: "Mistage", archivo: "mistage.png" },
-  { nombre: "Sciaca", archivo: "sciaca.png" },
-  { nombre: "IntegraTaller", archivo: "integrataller.png" },
-];
-
 /* Mail de contacto que se muestra en la página (Clientes, Contacto y pie).
    Cambiándolo acá se actualizan todos los enlaces. En el HTML queda escrito
    hola@halcyon.com.ar para quien navega sin JavaScript: si lo cambiás, cambialo también ahí. */
@@ -66,72 +52,43 @@ const DRAFT_ENDPOINT = "/api/borrador";
     a.textContent = EMAIL;
   });
 
-  /* 3. Botón del encabezado: con borde mientras se ve el botón de la portada,
-     ladrillo cuando sale de pantalla. Con movimiento reducido cambia sin transición
-     (las transiciones se apagan en styles.css). */
-  var headerCta = document.getElementById("header-cta");
+  /* 3. Botón de la portada (lo usa el botón fijo en celular, más abajo) */
   var heroCta = document.getElementById("hero-cta");
-  if (headerCta && heroCta && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      headerCta.classList.toggle("is-accent", !entries[0].isIntersecting);
-    }).observe(heroCta);
-  } else if (headerCta) {
-    headerCta.classList.add("is-accent");
-  }
 
-  /* 4. Menú en celular */
+  /* 4. Menú en celular: índice a pantalla completa */
   var toggle = document.querySelector(".menu-toggle");
-  var nav = document.getElementById("nav");
-  if (toggle && nav) {
-    var label = toggle.querySelector(".visually-hidden");
-    var useEl = toggle.querySelector("use");
+  var menu = document.getElementById("menu");
+  if (toggle && menu) {
+    var closeBtn = menu.querySelector(".menu__close");
     toggle.hidden = false;
 
     var setOpen = function (open) {
-      nav.classList.toggle("is-open", open);
+      menu.hidden = !open;
+      document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      label.textContent = open ? "Cerrar menú" : "Abrir menú";
-      useEl.setAttribute("href", open ? "#i-cerrar" : "#i-menu");
+      if (open) closeBtn.focus();
+      else toggle.focus({ preventScroll: true });
     };
 
-    toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    nav.addEventListener("click", function (e) {
+    toggle.addEventListener("click", function () { setOpen(true); });
+    closeBtn.addEventListener("click", function () { setOpen(false); });
+    menu.addEventListener("click", function (e) {
       if (e.target.closest("a")) setOpen(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        setOpen(false);
-        toggle.focus();
+      if (menu.hidden) return;
+      if (e.key === "Escape") { setOpen(false); return; }
+      /* El foco queda dentro del menú mientras está abierto */
+      if (e.key === "Tab") {
+        var items = menu.querySelectorAll("a, button");
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    document.addEventListener("click", function (e) {
-      if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) {
-        setOpen(false);
-      }
-    });
-  }
-
-  /* 5. Grilla de logos de clientes, generada desde CLIENTES */
-  var logos = document.getElementById("logos");
-  if (logos) {
-    logos.style.setProperty("--n", Math.min(CLIENTES.length, 8));
-    CLIENTES.forEach(function (cliente) {
-      var li = document.createElement("li");
-      var img = document.createElement("img");
-      img.src = "/assets/clientes/" + cliente.archivo;
-      img.alt = cliente.nombre;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.addEventListener("error", function () {
-        var name = document.createElement("span");
-        name.className = "logos__name";
-        name.textContent = cliente.nombre;
-        img.replaceWith(name);
-      }, { once: true });
-      li.appendChild(img);
-      logos.appendChild(li);
+    /* Si la pantalla se agranda con el menú abierto (giro del celular), se cierra */
+    window.matchMedia("(min-width: 900px)").addEventListener("change", function (mq) {
+      if (mq.matches && !menu.hidden) setOpen(false);
     });
   }
 
@@ -145,7 +102,6 @@ const DRAFT_ENDPOINT = "/api/borrador";
   if (form) {
     var steps = Array.prototype.slice.call(form.querySelectorAll(".form__step"));
     var progress = form.querySelector(".form__progress");
-    var bar = document.getElementById("form-bar");
     var stepLabel = document.getElementById("form-step-label");
     var live = document.getElementById("form-live");
     var statusBox = document.getElementById("form-status");
@@ -157,6 +113,7 @@ const DRAFT_ENDPOINT = "/api/borrador";
     var phoneField = form.querySelector('[data-contacto="telefono"]');
     var mailField = form.querySelector('[data-contacto="email"]');
     var phoneLabel = document.getElementById("lbl-telefono");
+    var alertBox = document.getElementById("form-alert");
     var current = 0;
     var sent = false;
     var sending = false;
@@ -204,7 +161,7 @@ const DRAFT_ENDPOINT = "/api/borrador";
     var showStep = function (i, moveFocus) {
       steps.forEach(function (s, n) { s.hidden = n !== i; });
       current = i;
-      bar.style.width = ((i + 1) / steps.length * 100) + "%";
+      progress.setAttribute("data-step", String(i + 1));
       stepLabel.textContent = "Paso " + (i + 1) + " de " + steps.length;
       if (moveFocus) {
         live.textContent = stepLabel.textContent + ". " + steps[i].querySelector("legend").textContent;
@@ -224,6 +181,11 @@ const DRAFT_ENDPOINT = "/api/borrador";
           ? setError("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.elements.email.value.trim()) ? "" : "Revisá el mail: parece incompleto.")
           : setError("telefono", form.elements.telefono.value.replace(/\D/g, "").length >= 8 ? "" : "Dejanos un número con código de área, por ejemplo 341 555 1234.");
         ok = a && b;
+        var faltan = (a ? 0 : 1) + (b ? 0 : 1);
+        if (alertBox) {
+          alertBox.textContent = faltan === 2 ? "Faltan 2 datos para poder responderte." : "Falta 1 dato para poder responderte.";
+          alertBox.hidden = ok;
+        }
       }
       if (!ok) {
         var bad = steps[i].querySelector('input[aria-invalid="true"], textarea[aria-invalid="true"]') || steps[i].querySelector('[name="necesidad"]');
@@ -322,6 +284,7 @@ const DRAFT_ENDPOINT = "/api/borrador";
       if (t.name === "necesidad") setError("necesidad", "");
       else if (t.name === "preferencia") syncContact();
       else if (t.getAttribute("aria-invalid") === "true") setError(t.name, "");
+      if (alertBox && !alertBox.hidden && !form.querySelector('.form__step[data-step="2"] [aria-invalid="true"]')) alertBox.hidden = true;
       saveDraft();
     });
 
@@ -337,6 +300,7 @@ const DRAFT_ENDPOINT = "/api/borrador";
       serverPending = false;
       draftId = nuevoId();
       ["necesidad", "nombre", "telefono", "email"].forEach(function (n) { setError(n, ""); });
+      if (alertBox) alertBox.hidden = true;
       draftBox.hidden = true;
       syncContact();
       showStep(0, false);
@@ -347,7 +311,7 @@ const DRAFT_ENDPOINT = "/api/borrador";
       sending = on;
       submitBtn.disabled = on;
       submitBtn.classList.toggle("is-loading", on);
-      submitLabel.textContent = on ? "Enviando…" : "Enviar pedido";
+      submitLabel.textContent = on ? "Enviando…" : "Enviar pedido ✓";
       if (on) form.setAttribute("aria-busy", "true");
       else form.removeAttribute("aria-busy");
     };
@@ -359,7 +323,9 @@ const DRAFT_ENDPOINT = "/api/borrador";
       progress.hidden = true;
       draftBox.hidden = true;
       var how = data.preferencia === "Mail" ? "Te escribimos por mail" : data.preferencia === "Llamada" ? "Te llamamos" : "Te escribimos por WhatsApp";
-      document.getElementById("form-done-text").textContent = how + " en un día hábil para coordinar la primera charla.";
+      document.getElementById("form-done-text").textContent = how + " en 1 día hábil";
+      var nombre = (data.nombre || "").split(/\s+/)[0];
+      document.getElementById("form-done-title").textContent = nombre ? "Gracias, " + nombre + "." : "Gracias.";
       doneBox.hidden = false;
       doneBox.focus();
       /* Medición de conversiones (Google Analytics 4 o Tag Manager, si están instalados) */
@@ -421,8 +387,8 @@ const DRAFT_ENDPOINT = "/api/borrador";
     showStep(0, false);
   }
 
-  /* 8. Botón fijo "Pedí tu presupuesto" en celular: aparece al pasar la portada
-     y se esconde mientras se ve el formulario */
+  /* 8. Botón fijo "Pedí tu presupuesto" en celular: se ve siempre salvo mientras está
+     a la vista el formulario (en celular el botón de la portada no se muestra) */
   var sticky = document.getElementById("sticky-cta");
   var quoteSection = document.getElementById("presupuesto");
   if (sticky && heroCta && quoteSection && "IntersectionObserver" in window) {
