@@ -450,11 +450,10 @@ section[id], [id="presupuesto"] { scroll-margin-top: var(--header-h); }
 
 .form__step { border: 0; margin: 0; padding: 0; min-width: 0; }
 .form__step legend {
-  padding: 0; margin-top: 20px; float: left; width: 100%;
+  display: block; padding: 0; margin-top: 20px; width: 100%;
   font-family: var(--serif); letter-spacing: -.02em; font-variation-settings: "opsz" 144;
   font-size: 28px; line-height: 1.05; font-weight: 800;
 }
-.form__step legend + * { clear: both; }
 @media (min-width: 900px) { .form__step legend { font-size: 34px; margin-top: 24px; } }
 .form__hint { padding-top: 6px; margin-bottom: 14px; font-size: 14px; color: var(--mute); }
 
