@@ -10,6 +10,12 @@ COPY index.html clientes.html main.js styles.css robots.txt sitemap.xml favicon.
 COPY assets /usr/share/nginx/html/assets
 COPY fonts  /usr/share/nginx/html/fonts
 COPY img    /usr/share/nginx/html/img
+# Versiona styles.css y main.js con un hash de su contenido (?v=…), para que Cloudflare
+# y los navegadores no sirvan una copia vieja después de un cambio.
+RUN cd /usr/share/nginx/html \
+ && v=$(cat styles.css main.js | md5sum | cut -c1-10) \
+ && sed -i -E "s#/(styles\.css|main\.js)\"#/\1?v=$v\"#g" index.html clientes.html \
+ && grep -q "styles.css?v=$v" index.html
 
 # ---------- API del formulario ----------
 FROM node:22-alpine AS api
