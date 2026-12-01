@@ -170,7 +170,7 @@ section[id], [id="presupuesto"] { scroll-margin-top: var(--header-h); }
   .header__strip {
     display: block; border-bottom: 1px solid var(--rule); color: var(--mute);
   }
-  .header__strip .wrap { display: flex; justify-content: space-between; align-items: center; height: 36px; font-size: 11px; }
+  .header__strip .wrap { display: flex; justify-content: flex-end; align-items: center; height: 36px; font-size: 11px; }
   .header__strip a { color: var(--ink); text-decoration: none; }
   .header__strip a:hover { text-decoration: underline; }
   .header__bar { height: 80px; }
